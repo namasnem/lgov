@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151f">
+<title>Welcome to GOV.LO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0c0c;--bar:#10151f;--grey:#5b6470;--line:#b1b4b6;--line-2:#dcdedf;
+    --tint:#f3f2f1;--blue:#1d4e89;--blue-dark:#13365e;--visited:#4c2c92;
+    --green:#0a6b3b;--green-dark:#054a28;--focus:#ffdd00;--gold:#d4af52;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:var(--black);
+    font-family:'Hanken Grotesk','Noto Sans HK',Arial,sans-serif;
+    font-size:18px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-weight:700;line-height:1.12;margin:0;letter-spacing:-.005em}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+  a{color:var(--blue);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+  a:hover{color:var(--blue-dark);text-decoration-thickness:3px}
+  a:visited{color:var(--visited)}
+  a:focus,button:focus,input:focus{outline:3px solid transparent;color:var(--black);background:var(--focus);box-shadow:0 -2px var(--focus),0 4px var(--black);text-decoration:none}
+  .skip{position:absolute;left:-9999px;top:auto;background:var(--focus);color:#000;padding:10px 14px;font-weight:700}
+  .skip:focus{left:0;top:0;z-index:50}
+
+  /* masthead */
+  header.mast{background:var(--bar);color:#fff}
+  .mast .bar{display:flex;align-items:center;gap:16px;min-height:56px;padding:9px 0}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.28rem}
+  .logo:hover{color:#fff;text-decoration:none}
+  .logo .crest{width:30px;height:30px;color:var(--gold);flex:none}
+  .logo .name{border-bottom:3px solid #fff;padding-bottom:1px;line-height:1}
+  .logo .name-zh{display:block;font-size:.72rem;letter-spacing:.04em;font-weight:400;border:0;margin-top:2px;color:#cdb47e}
+  .mast .right{margin-left:auto;display:flex;align-items:center;gap:18px}
+  .mast .right a{color:#fff;font-size:.92rem}
+  .lang{display:inline-flex;border:1px solid #3a465c;overflow:hidden}
+  .lang button{font:inherit;font-family:inherit;font-size:.82rem;cursor:pointer;background:transparent;color:#c6cedd;border:0;padding:5px 12px}
+  .lang button.active{background:#fff;color:var(--bar);font-weight:700}
+
+  /* phase banner */
+  .phase{background:#fff;border-bottom:1px solid var(--line)}
+  .phase .wrap{display:flex;align-items:center;gap:12px;padding:10px 22px;font-size:.92rem}
+  .tag{background:var(--blue);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px}
+
+  /* notice */
+  .notice{background:var(--blue);color:#fff}
+  .notice .wrap{padding:13px 22px;font-size:.96rem}
+  .notice .lead{display:block;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px;color:#cfe0f5;font-weight:700}
+  .notice a{color:#fff}
+
+  /* hero */
+  .hero{padding:40px 0 30px}
+  .hero h1{font-size:clamp(2rem,4.4vw,3rem)}
+  form.search{margin-top:22px;max-width:600px}
+  form.search label{display:block;font-size:1.05rem;font-weight:500;margin-bottom:7px}
+  .search-row{display:flex}
+  .search-row input{flex:1;border:2px solid var(--black);border-right:0;padding:11px 12px;font:inherit;font-size:1rem}
+  .search-row button{border:2px solid var(--green);background:var(--green);color:#fff;font:inherit;font-weight:700;padding:0 20px;cursor:pointer;box-shadow:0 2px 0 var(--green-dark)}
+  .search-row button:hover{background:var(--green-dark);border-color:var(--green-dark)}
+
+  /* sections */
+  section{padding:6px 0}
+  h2.sec{font-size:1.55rem;margin:22px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--black)}
+
+  /* popular */
+  .popular ul{list-style:none;margin:0;padding:0;columns:2;column-gap:40px}
+  .popular li{break-inside:avoid;padding:9px 0;font-size:1.02rem}
+
+  /* services grid */
+  .services .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+  .topic{padding:18px 0;border-top:1px solid var(--line-2)}
+  .topic h3{font-size:1.18rem;margin-bottom:5px}
+  .topic h3 a{text-decoration:none}
+  .topic h3 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+  .topic p{margin:0;color:var(--grey);font-size:.96rem;line-height:1.4}
+
+  /* sign-in band */
+  .signin-band{background:var(--tint);border-bottom:1px solid var(--line)}
+  .signin-band .wrap{padding:24px 22px 28px}
+  .signin-band h2{font-size:1.35rem;margin-bottom:4px}
+  .signin-band p.intro{margin:0 0 16px;color:var(--grey);font-size:.96rem}
+  .acct-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .acct{background:#fff;border:1px solid var(--line);padding:15px 16px 16px;display:flex;flex-direction:column;gap:6px}
+  .acct .nm{font-weight:700;font-size:1.05rem}
+  .acct .sub{color:var(--grey);font-size:.86rem}
+  .acct a.btn{align-self:flex-start;margin-top:6px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:7px 15px;box-shadow:0 2px 0 var(--green-dark)}
+  .acct a.btn:hover{background:var(--green-dark);text-decoration:none}
+
+  /* featured */
+  .featured .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .feat{border:1px solid var(--line);background:#fff}
+  .feat .strip{height:6px;background:var(--blue)}
+  .feat:nth-child(2) .strip{background:var(--green)}
+  .feat:nth-child(3) .strip{background:var(--gold)}
+  .feat:nth-child(4) .strip{background:var(--visited)}
+  .feat .in{padding:16px 16px 18px}
+  .feat h3{font-size:1.08rem;margin-bottom:6px}
+  .feat h3 a{text-decoration:none}
+  .feat h3 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+  .feat p{margin:0;color:var(--grey);font-size:.9rem}
+
+  /* institutions activity feed */
+  .activity .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .inst{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+  .inst .strip{height:6px;background:var(--blue)}
+  .inst:nth-child(2) .strip{background:var(--gold)}
+  .inst:nth-child(3) .strip{background:var(--green)}
+  .inst:nth-child(4) .strip{background:var(--visited)}
+  .inst .in{padding:16px 18px 6px}
+  .inst h3{font-size:1.15rem;margin-bottom:2px}
+  .inst h3 a{text-decoration:none}
+  .inst h3 a:hover{text-decoration:underline;text-decoration-thickness:3px}
+  .inst .site{font-size:.82rem;color:var(--grey);margin-bottom:6px}
+  .inst ul{list-style:none;margin:0;padding:0}
+  .inst li{padding:11px 0;border-top:1px solid var(--line-2);font-size:.95rem;line-height:1.35}
+  .inst li .date{display:block;font-size:.76rem;color:var(--grey);margin-top:3px}
+  .inst .visit{margin-top:auto;padding:12px 18px;border-top:1px solid var(--line);background:var(--tint);font-size:.92rem;font-weight:500}
+  .ext::after{content:" \2197";font-weight:400;font-size:.85em}
+
+  /* lands / govact / involved */
+  .govact .grid,.institutions .grid,.landgov .grid,.involved .grid{display:grid;grid-template-columns:1fr 1fr;gap:0 44px}
+
+  /* coming up */
+  .coming ul{list-style:none;margin:0;padding:0;columns:2;column-gap:44px}
+  .coming li{break-inside:avoid;display:flex;gap:14px;padding:12px 0;border-top:1px solid var(--line-2);font-size:.97rem}
+  .coming li .dt{flex:none;width:104px;font-weight:700}
+
+  /* statistics */
+  .stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .stat{border:1px solid var(--line);padding:17px 16px 15px;background:#fff}
+  .stat .num{font-size:1.9rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .stat .lbl{color:var(--grey);font-size:.88rem;margin-top:7px}
+
+  /* more */
+  .more ul{list-style:none;margin:0;padding:0;columns:3;column-gap:34px}
+  .more li{break-inside:avoid;padding:8px 0;font-size:.98rem}
+  .more li.gh{font-weight:700;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);padding:16px 0 2px;break-after:avoid;column-span:none}
+
+  /* footer */
+  footer{margin-top:30px;border-top:1px solid var(--line);background:var(--tint);padding:34px 0 30px}
+  .foot-top{display:grid;grid-template-columns:1fr 1fr;gap:34px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+  footer h2{font-size:1.05rem;margin-bottom:12px}
+  footer ul{list-style:none;margin:0;padding:0;columns:2;column-gap:28px}
+  footer li{padding:6px 0;font-size:.92rem;break-inside:avoid}
+  .support{padding:22px 0 14px;border-bottom:1px solid var(--line)}
+  .support ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .support li{font-size:.9rem}
+  .licence{display:flex;align-items:center;gap:14px;padding-top:20px;font-size:.9rem;color:var(--grey);flex-wrap:wrap}
+  .licence .crest{width:26px;height:26px;color:var(--bar);flex:none}
+
+  @media(max-width:820px){
+    body{font-size:17px}
+    .popular ul,.more ul,footer ul{columns:1}
+    .services .grid,.govact .grid,.foot-top,.landgov .grid,.involved .grid{grid-template-columns:1fr;gap:0}
+    .featured .grid{grid-template-columns:1fr 1fr}
+    .acct-grid{grid-template-columns:1fr 1fr}
+    .stats .grid{grid-template-columns:1fr 1fr}
+    .coming ul{columns:1}
+    .activity .grid{grid-template-columns:1fr}
+  }
+  @media(max-width:520px){
+    .featured .grid,.acct-grid{grid-template-columns:1fr}
+    .mast .right a.signin-link{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to main content" data-yue="跳至主要內容">Skip to main content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crest" viewBox="0 0 100 100">
+    <path d="M50 8 L86 18 V46 C86 70 70 86 50 94 C30 86 14 70 14 46 V18 Z" fill="none" stroke="currentColor" stroke-width="4"/>
+    <g stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none">
+      <line x1="30" y1="30" x2="70" y2="74"/><line x1="70" y1="30" x2="30" y2="74"/>
+      <line x1="26" y1="34" x2="36" y2="26"/><line x1="74" y1="34" x2="64" y2="26"/>
+    </g>
+    <path d="M50 40 l3.2 6.6 7.3 1 -5.3 5.1 1.3 7.2 -6.5 -3.4 -6.5 3.4 1.3 -7.2 -5.3 -5.1 7.3 -1 Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<header class="mast">
+  <div class="wrap bar">
+    <a class="logo" href="https://www.lyrophia.com">
+      <svg class="crest" viewBox="0 0 100 100"><use href="#crest"/></svg>
+      <span class="name">GOV.LO<span class="name-zh" data-en="" data-yue="鑗國政府一站通"></span></span>
+    </a>
+    <div class="right">
+      <a class="signin-link" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="lang-en" class="active" onclick="setLang('en')">English</button>
+        <button id="lang-yue" onclick="setLang('yue')">中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="phase">
+  <div class="wrap">
+    <span class="tag">Beta</span>
+    <span data-en="This is a new service. Your feedback will help us improve it." data-yue="這是一項新服務。您的意見將協助我們持續改善。">This is a new service. Your feedback will help us improve it.</span>
+  </div>
+</div>
+
+<div class="notice">
+  <div class="wrap">
+    <span class="lead" data-en="Public notice" data-yue="公共公告">Public notice</span>
+    <span data-en="The Elective Diarchy poll opens on 4 June. <a href='https://vote.lyrophia.com'>Check that you can vote</a>." data-yue="選舉雙帝投票將於 6 月 4 日開始。<a href='https://vote.lyrophia.com'>請確認您是否具備投票資格</a>。">The Elective Diarchy poll opens on 4 June. <a href="https://vote.lyrophia.com">Check that you can vote</a>.</span>
+  </div>
+</div>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap">
+      <h1 data-en="Find government services and information" data-yue="尋找政府服務與資訊">Find government services and information</h1>
+      <form class="search" role="search" onsubmit="return false">
+        <label for="q" data-en="Search GOV.LO" data-yue="搜尋 GOV.LO">Search GOV.LO</label>
+        <div class="search-row">
+          <input id="q" type="text" name="q">
+          <button type="submit" data-en="Search" data-yue="搜尋">Search</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="signin-band">
+    <div class="wrap">
+      <h2 data-en="Sign in to your account" data-yue="登入您的帳戶">Sign in to your account</h2>
+      <p class="intro" data-en="Manage your tax, travel, and benefits in one place." data-yue="一站式管理您的稅務、出行及福利。">Manage your tax, travel, and benefits in one place.</p>
+      <div class="acct-grid">
+        <div class="acct"><span class="nm" data-en="Tax account" data-yue="稅務帳戶">Tax account</span><span class="sub" data-en="File returns and pay the Imperial Revenue" data-yue="申報及繳納帝國稅務">File returns and pay the Imperial Revenue</span><a class="btn" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a></div>
+        <div class="acct"><span class="nm" data-en="Accelero card" data-yue="馭程卡">Accelero card</span><span class="sub" data-en="Fares, season passes, and road tolls" data-yue="票價、季票及道路通行費">Fares, season passes, and road tolls</span><a class="btn" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a></div>
+        <div class="acct"><span class="nm" data-en="Family Support account" data-yue="家庭支援帳戶">Family Support account</span><span class="sub" data-en="Check claims and payment dates" data-yue="查詢申請進度及付款日期">Check claims and payment dates</span><a class="btn" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a></div>
+        <div class="acct"><span class="nm" data-en="Travel document" data-yue="旅行證件">Travel document</span><span class="sub" data-en="Apply, renew, and track" data-yue="申請、續期及進度追蹤">Apply, renew, and track</span><a class="btn" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a></div>
+        <div class="acct"><span class="nm" data-en="Student finance" data-yue="學生資助">Student finance</span><span class="sub" data-en="Loans, grants, and repayments" data-yue="貸款、助學金及還款">Loans, grants, and repayments</span><a class="btn" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a></div>
+        <div class="acct"><span class="nm" data-en="Hergwel citizenship" data-yue="鑗國公民身份">Hergwel citizenship</span><span class="sub" data-en="Status, applications, and documents" data-yue="身份狀態、申請及文件">Status, applications, and documents</span><a class="btn" href="https://www.lyrophia.com/sign-in" data-en="Sign in" data-yue="登入">Sign in</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="popular">
+    <div class="wrap">
+      <h2 class="sec" data-en="Popular on GOV.LO" data-yue="GOV.LO 熱門服務">Popular on GOV.LO</h2>
+      <ul>
+        <li><a href="https://tax.lyrophia.com" data-en="Tax account: sign in or set up" data-yue="稅務帳戶：登入或設立">Tax account: sign in or set up</a></li>
+        <li><a href="https://accelero.lyrophia.com" data-en="Accelero card: manage travel and tolls" data-yue="馭程卡：管理出行及通行費">Accelero card: manage travel and tolls</a></li>
+        <li><a href="https://welfare.lyrophia.com" data-en="Family Support account: sign in" data-yue="家庭支援帳戶：登入">Family Support account: sign in</a></li>
+        <li><a href="https://documents.lyrophia.com" data-en="Travel document: apply or renew" data-yue="旅行證件：申請或續期">Travel document: apply or renew</a></li>
+        <li><a href="https://citizenship.lyrophia.com" data-en="Hergwel citizenship: check or apply" data-yue="鑗國公民身份：查詢或申請">Hergwel citizenship: check or apply</a></li>
+        <li><a href="https://www.lyrophia.com/pensions" data-en="Check your state pension forecast" data-yue="查閱您的國家退休金預測">Check your state pension forecast</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="wrap">
+      <h2 class="sec" data-en="Services and information" data-yue="服務與資訊">Services and information</h2>
+      <div class="grid">
+        <div class="topic"><h3><a href="https://www.lyrophia.com/benefits" data-en="Benefits" data-yue="福利">Benefits</a></h3><p data-en="Includes eligibility, appeals, tax credits, and Family Support" data-yue="包含資格、上訴、稅務抵免及家庭支援">Includes eligibility, appeals, tax credits, and Family Support</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/births-deaths-marriages-and-care" data-en="Births, deaths, marriages, and care" data-yue="生死、婚姻與照護">Births, deaths, marriages, and care</a></h3><p data-en="Parenting, partnerships, divorce, and power of attorney" data-yue="育兒、伴侶關係、離婚及持久授權書">Parenting, partnerships, divorce, and power of attorney</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/business-and-self-employed" data-en="Business and self-employed" data-yue="商業與自僱人士">Business and self-employed</a></h3><p data-en="Tools and guidance for businesses, including licences" data-yue="企業工具與指引，包括各類牌照">Tools and guidance for businesses, including licences</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/childcare-and-parenting" data-en="Childcare and parenting" data-yue="托兒與育兒">Childcare and parenting</a></h3><p data-en="Includes giving birth, adopting, benefits for children, childcare, and schools" data-yue="包括分娩、領養、子女福利、托兒服務及學校">Includes giving birth, adopting, benefits for children, childcare, and schools</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/citizenship-and-living-in-lyrophia" data-en="Citizenship and living in Lyrophia" data-yue="公民身份與在利羅菲亞生活">Citizenship and living in Lyrophia</a></h3><p data-en="Voting, Hergwel citizenship, and life in the Empire" data-yue="投票、鑗國公民身份及帝國生活">Voting, Hergwel citizenship, and life in the Empire</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/crime-justice-and-the-law" data-en="Crime, justice, and the law" data-yue="罪案、司法與法律">Crime, justice, and the law</a></h3><p data-en="Legal processes, the courts, and policing" data-yue="法律程序、法院及警務">Legal processes, the courts, and policing</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/disabled-people" data-en="Disabled people" data-yue="殘疾人士">Disabled people</a></h3><p data-en="Includes carers, your rights, and benefits" data-yue="包含照顧者、您的權利及福利">Includes carers, your rights, and benefits</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/driving-and-transport" data-en="Driving and transport" data-yue="駕駛與交通">Driving and transport</a></h3><p data-en="Includes road tolls, roadworthiness, and driving licences" data-yue="包含道路通行費、車輛適行性及駕駛執照">Includes road tolls, roadworthiness, and driving licences</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/education-and-learning" data-en="Education and learning" data-yue="教育與學習">Education and learning</a></h3><p data-en="Includes student finance, admissions, and apprenticeships" data-yue="包含學生資助、入學及學徒制">Includes student finance, admissions, and apprenticeships</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/employing-people" data-en="Employing people" data-yue="僱用員工">Employing people</a></h3><p data-en="Includes pay, contracts, hiring, and redundancies" data-yue="包含薪酬、合約、招聘及裁員">Includes pay, contracts, hiring, and redundancies</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/environment-and-countryside" data-en="Environment and countryside" data-yue="環境與郊野">Environment and countryside</a></h3><p data-en="Includes flooding, recycling, farming, and wildlife" data-yue="包含水浸、回收、農業及野生生物">Includes flooding, recycling, farming, and wildlife</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/housing-and-local-services" data-en="Housing and local services" data-yue="房屋與地方服務">Housing and local services</a></h3><p data-en="Owning or renting and borough services" data-yue="置業或租住，以及行政區服務">Owning or renting and borough services</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/money-and-tax" data-en="Money and tax" data-yue="理財與稅務">Money and tax</a></h3><p data-en="Includes debt, duties, and your tax account" data-yue="包含債務、關稅及您的稅務帳戶">Includes debt, duties, and your tax account</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/rail-iml-and-the-accelero-card" data-en="Rail, IML, and the Accelero card" data-yue="鐵路、IML 與馭程卡">Rail, IML, and the Accelero card</a></h3><p data-en="Passes, fares, and tolls on one nationwide card" data-yue="一卡通行全國：乘車票、票價及通行費">Passes, fares, and tolls on one nationwide card</p></div>
+        <div class="topic"><h3><a href="https://documents.lyrophia.com/sign-in" data-en="Travel documents and living abroad" data-yue="旅行證件與海外生活">Travel documents and living abroad</a></h3><p data-en="Includes renewing documents and travel advice by country" data-yue="包含續期證件及各國旅行建議">Includes renewing documents and travel advice by country</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/visas-and-immigration" data-en="Visas and immigration" data-yue="簽證與移民">Visas and immigration</a></h3><p data-en="Apply to visit, work, study, or settle in Lyrophia" data-yue="申請到訪、工作、留學或定居利羅菲亞">Apply to visit, work, study, or settle in Lyrophia</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/working-jobs-and-pensions" data-en="Working, jobs, and pensions" data-yue="工作、就業與退休金">Working, jobs, and pensions</a></h3><p data-en="Includes holidays, finding a job, and the state pension" data-yue="包含假期、求職及國家退休金">Includes holidays, finding a job, and the state pension</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="wrap">
+      <h2 class="sec" data-en="Featured" data-yue="推薦內容">Featured</h2>
+      <div class="grid">
+        <div class="feat"><div class="strip"></div><div class="in"><h3><a href="https://jobs.lyrophia.com" data-en="Find a job" data-yue="尋找工作">Find a job</a></h3><p data-en="Search and apply for jobs across the Lands of the Empire." data-yue="搜尋並申請帝國各地職位。">Search and apply for jobs across the Lands of the Empire.</p></div></div>
+        <div class="feat"><div class="strip"></div><div class="in"><h3><a href="https://vote.lyrophia.com" data-en="Voting in the Elective Diarchy" data-yue="選舉雙帝投票">Voting in the Elective Diarchy</a></h3><p data-en="The biennial poll opens on 4 June. Check how and where to vote." data-yue="兩年一度的投票將於 6 月 4 日開始。查閱投票方式及地點。">The biennial poll opens on 4 June. Check how and where to vote.</p></div></div>
+        <div class="feat"><div class="strip"></div><div class="in"><h3><a href="https://www.lyrophia.com/the-accelero-card" data-en="The Accelero card" data-yue="馭程卡">The Accelero card</a></h3><p data-en="One card for rail, the IML, the metro, and road tolls." data-yue="一張卡通行鐵路、IML、地鐵及道路通行費。">One card for rail, the IML, the metro, and road tolls.</p></div></div>
+        <div class="feat"><div class="strip"></div><div class="in"><h3><a href="https://www.lyrophia.com/app" data-en="Get the GOV.LO app" data-yue="下載 GOV.LO 應用程式">Get the GOV.LO app</a></h3><p data-en="Your government services and information, on the go." data-yue="隨時隨地取得政府服務與資訊。">Your government services and information, on the go.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="activity">
+    <div class="wrap">
+      <h2 class="sec" data-en="From the institutions of the Empire" data-yue="帝國機構資訊">From the institutions of the Empire</h2>
+      <div class="grid">
+
+        <div class="inst">
+          <div class="strip"></div>
+          <div class="in">
+            <h3><a href="https://parliament.lyrophia.com" class="ext" data-en="Parliament" data-yue="國會">Parliament</a></h3>
+            <div class="site" data-en="parliament.gov.lo &middot; the Mandatorium and the Ascendium" data-yue="parliament.gov.lo · 民詔院與睿理院">parliament.gov.lo &middot; the Mandatorium and the Ascendium</div>
+            <ul>
+              <li><a href="https://www.lyrophia.com/mandatorium-passes-the-coastal-defence-estimates-at-second-r" data-en="Mandatorium passes the Coastal Defence Estimates at second reading" data-yue="民詔院二讀通過《海防預算案》">Mandatorium passes the Coastal Defence Estimates at second reading</a><span class="date">2 June 2026</span></li>
+              <li><a href="https://www.lyrophia.com/family-support" data-en="Ascendium returns the Family Support Bill with amendments" data-yue="睿理院退回《家庭支援條例草案》並附修正意見">Ascendium returns the Family Support Bill with amendments</a><span class="date">30 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/public-bill-committee-hears-evidence-on-the-transport-consol" data-en="Public Bill Committee hears evidence on the Transport Consolidation Bill" data-yue="公共條例草案委員會就《交通整合法草案》聽取證詞">Public Bill Committee hears evidence on the Transport Consolidation Bill</a><span class="date">28 May 2026</span></li>
+            </ul>
+          </div>
+          <div class="visit"><a href="https://parliament.lyrophia.com" class="ext" data-en="Bills, votes, and sittings" data-yue="法案、表決及會議">Bills, votes, and sittings</a></div>
+        </div>
+
+        <div class="inst">
+          <div class="strip"></div>
+          <div class="in">
+            <h3><a href="https://diarchy.lyrophia.com" class="ext" data-en="The Diarchy" data-yue="雙帝府">The Diarchy</a></h3>
+            <div class="site" data-en="diarchy.gov.lo &middot; the Hereditary and Elective Diarchs" data-yue="diarchy.gov.lo · 世襲雙帝與選舉雙帝">diarchy.gov.lo &middot; the Hereditary and Elective Diarchs</div>
+            <ul>
+              <li><a href="https://www.lyrophia.com/actus-diarchicus-perdurans-published-under-the-great-seal" data-en="Actus Diarchicus Perdurans published under the Great Seal" data-yue="《恆存雙帝法》經由帝國之璽頒布">Actus Diarchicus Perdurans published under the Great Seal</a><span class="date">29 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/elective-diarchy-the-biennial-poll-opens-on-4-june" data-en="Elective Diarchy: the biennial poll opens on 4 June" data-yue="選舉雙帝：兩年一度投票將於 6 月 4 日開始">Elective Diarchy: the biennial poll opens on 4 June</a><span class="date">24 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/joint-engagement-of-the-diarchs-at-wessellin-palace" data-en="Joint engagement of the Diarchs at Wessellin Palace" data-yue="雙帝於和圍宮共同出席活動">Joint engagement of the Diarchs at Wessellin Palace</a><span class="date">22 May 2026</span></li>
+            </ul>
+          </div>
+          <div class="visit"><a href="https://diarchy.lyrophia.com" class="ext" data-en="Diarchic acts and engagements" data-yue="雙帝制法令及公務活動">Diarchic acts and engagements</a></div>
+        </div>
+
+        <div class="inst">
+          <div class="strip"></div>
+          <div class="in">
+            <h3><a href="https://annals.lyrophia.com" class="ext" data-en="The Annals of the Empire" data-yue="帝國年鑑">The Annals of the Empire</a></h3>
+            <div class="site" data-en="annals.gov.lo &middot; the official gazette" data-yue="annals.gov.lo · 官方公報">annals.gov.lo &middot; the official gazette</div>
+            <ul>
+              <li><a href="https://annals.lyrophia.com/orders-in-cabinet/2026-114" data-en="Order in Cabinet 2026/114 promulgated" data-yue="2026 年第 114 號內閣令頒行">Order in Cabinet 2026/114 promulgated</a><span class="date">31 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/family-support" data-en="Family Support (Uprating) Act 2026 receives Diarchic assent" data-yue="《家庭支援（調整）法》2026 年獲雙帝御准">Family Support (Uprating) Act 2026 receives Diarchic assent</a><span class="date">27 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/delimitation-notice-issued-for-the-strathdol-constituencies" data-en="Delimitation notice issued for the Strathdol constituencies" data-yue="選區劃界公告發布">Delimitation notice issued for the Strathdol constituencies</a><span class="date">24 May 2026</span></li>
+            </ul>
+          </div>
+          <div class="visit"><a href="https://annals.lyrophia.com" class="ext" data-en="Search Acts, Orders in Cabinet, and notices" data-yue="搜尋法令、內閣令及公告">Search Acts, Orders in Cabinet, and notices</a></div>
+        </div>
+
+        <div class="inst">
+          <div class="strip"></div>
+          <div class="in">
+            <h3><a href="https://courts.lyrophia.com" class="ext" data-en="The courts" data-yue="法院">The courts</a></h3>
+            <div class="site" data-en="courts.gov.lo &middot; consolidation, apex, and constitutional review" data-yue="courts.gov.lo · 統一解釋、最高審判及憲法審查">courts.gov.lo &middot; consolidation, apex, and constitutional review</div>
+            <ul>
+              <li><a href="https://www.lyrophia.com/supreme-imperial-court-grants-leave-in-re-strathdol-delimita" data-en="Supreme Imperial Court grants leave in Re Strathdol Delimitation" data-yue="最高帝國法院就斯特拉斯多爾劃界案批出上訴許可">Supreme Imperial Court grants leave in Re Strathdol Delimitation</a><span class="date">28 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/constitutional-council-certifies-a-motion-daposexamen-de-c" data-en="Constitutional Council certifies a Motion d&apos;Examen de Constitutionnalit&eacute;" data-yue="憲制委員會確認一項合憲性審查動議">Constitutional Council certifies a Motion d&apos;Examen de Constitutionnalit&eacute;</a><span class="date">24 May 2026</span></li>
+              <li><a href="https://www.lyrophia.com/imperial-court-of-consolidation-hands-down-judgment-in-vance" data-en="Imperial Court of Consolidation hands down judgment in Vance v Treasury" data-yue="帝國統一法院就范萬成訴財政部案頒下判詞">Imperial Court of Consolidation hands down judgment in Vance v Treasury</a><span class="date">21 May 2026</span></li>
+            </ul>
+          </div>
+          <div class="visit"><a href="https://courts.lyrophia.com" class="ext" data-en="Judgments and the cause list" data-yue="判詞及案件排期">Judgments and the cause list</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="landgov">
+    <div class="wrap">
+      <h2 class="sec" data-en="Government in the Lands" data-yue="各領地政府">Government in the Lands</h2>
+      <p style="margin:-6px 0 6px;color:#5b6470;font-size:1rem" data-en="The Lands Mesne run their own devolved governments. The Lands Demesne are administered nationally." data-yue="間轄領地由各自的分權政府管治。直轄領地則由國家行政機關直接管理。">The Lands Mesne run their own devolved governments. The Lands Demesne are administered nationally.</p>
+      <div class="grid">
+        <div class="topic"><h3><a href="https://eudaemonia.lyrophia.com" class="ext" data-en="Rectorate of Eudaemonia" data-yue="藇安尹地">Rectorate of Eudaemonia</a></h3><p data-en="Devolved government &middot; Argelapis" data-yue="分權政府 · 雅府">Devolved government &middot; Argelapis</p></div>
+        <div class="topic"><h3><a href="https://jaokin.lyrophia.com" class="ext" data-en="Principality of Jaokin" data-yue="艦札公地">Principality of Jaokin</a></h3><p data-en="Devolved government &middot; Etokin" data-yue="分權政府 · 江津">Devolved government &middot; Etokin</p></div>
+        <div class="topic"><h3><a href="https://datsuhonshu.lyrophia.com" class="ext" data-en="Datsuhon-shu" data-yue="獺本州">Datsuhon-shu</a></h3><p data-en="Devolved government, Diet of Provinces &middot; Datsukyo" data-yue="分權政府，各省議院 · 獺都">Devolved government, Diet of Provinces &middot; Datsukyo</p></div>
+        <div class="topic"><h3><a href="https://kingsreach.lyrophia.com" class="ext" data-en="Commonwealth of Kingsreach" data-yue="王領領地">Commonwealth of Kingsreach</a></h3><p data-en="Devolved government &middot; Kingsmere" data-yue="分權政府 · 喬治城">Devolved government &middot; Kingsmere</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/hegemonic-state-of-lyrophia" data-en="Hegemonic State of Lyrophia" data-yue="贔纛領地">Hegemonic State of Lyrophia</a></h3><p data-en="National administration &middot; Ludhelm" data-yue="國家行政機關 · 瀾埠">National administration &middot; Ludhelm</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/realm-of-phelpem" data-en="Realm of Phelpem" data-yue="菲嵐領地">Realm of Phelpem</a></h3><p data-en="National administration &middot; Drenthaven" data-yue="國家行政機關 · 登港">National administration &middot; Drenthaven</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="involved">
+    <div class="wrap">
+      <h2 class="sec" data-en="Get involved" data-yue="參與其中">Get involved</h2>
+      <p style="margin:-6px 0 8px;color:#5b6470;font-size:1rem" data-en="The independent <a href='https://safe.gov.lo' class='ext'>Supranational Authority for Fairness and Ethics</a> exists to help you take part and to hold government to account." data-yue="獨立的<a href='https://safe.gov.lo' class='ext'>公理總署</a>旨在協助您參與公共事務，並監督政府問責。">The independent <a href="https://safe.lyrophia.com" class="ext">Supranational Authority for Fairness and Ethics</a> exists to help you take part and to hold government to account.</p>
+      <div class="grid">
+        <div class="topic"><h3><a href="https://vote.lyrophia.com" data-en="Vote in the Elective Diarchy" data-yue="在選舉雙帝中投票">Vote in the Elective Diarchy</a></h3><p data-en="The next poll opens on 4 June. The Electoral Compliance Office runs the vote." data-yue="下一輪投票於 6 月 4 日開始。選務署負責舉辦選舉。">The next poll opens on 4 June. The Electoral Compliance Office runs the vote.</p></div>
+        <div class="topic"><h3><a href="https://petitions.lyrophia.com" data-en="Start or sign a petition" data-yue="發起或聯署請願">Start or sign a petition</a></h3><p data-en="Petitions are run by the Civic Initiatives Office." data-yue="請願由民務署管理。">Petitions are run by the Civic Initiatives Office.</p></div>
+        <div class="topic"><h3><a href="https://consultations.lyrophia.com" data-en="Respond to a consultation" data-yue="回應公眾諮詢">Respond to a consultation</a></h3><p data-en="Have your say on proposals before they are decided." data-yue="在決策作出前發表意見。">Have your say on proposals before they are decided.</p></div>
+        <div class="topic"><h3><a href="https://safe.lyrophia.com/righto" data-en="Raise a fairness or rights complaint" data-yue="提出公平或權利投訴">Raise a fairness or rights complaint</a></h3><p data-en="The Rights and Fairness Assurance Office investigates and can act." data-yue="維權署負責調查並可採取行動。">The Rights and Fairness Assurance Office investigates and can act.</p></div>
+        <div class="topic"><h3><a href="https://safe.lyrophia.com/integro" data-en="Report corruption or a conflict of interest" data-yue="舉報貪污或利益衝突">Report corruption or a conflict of interest</a></h3><p data-en="The Integrity and Ethics Governance Office reviews what you report." data-yue="廉政署審視您舉報的內容。">The Integrity and Ethics Governance Office reviews what you report.</p></div>
+        <div class="topic"><h3><a href="https://safe.lyrophia.com/transreco" data-en="Make a freedom of information request" data-yue="提出資訊自由申請">Make a freedom of information request</a></h3><p data-en="The Transparency, Records, and Publications Office handles disclosure." data-yue="檔案署負責處理資訊披露。">The Transparency, Records, and Publications Office handles disclosure.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="coming">
+    <div class="wrap">
+      <h2 class="sec" data-en="Coming up" data-yue="即將到來">Coming up</h2>
+      <ul>
+        <li><span class="dt" data-en="4 June" data-yue="6 月 4 日">4 June</span><span><a href="https://vote.lyrophia.com" data-en="Elective Diarchy poll opens" data-yue="選舉雙帝投票開始">Elective Diarchy poll opens</a></span></li>
+        <li><span class="dt" data-en="30 June" data-yue="6 月 30 日">30 June</span><span><a href="https://www.lyrophia.com/online-tax-return-deadline" data-en="Online tax return deadline" data-yue="網上報稅截止">Online tax return deadline</a></span></li>
+        <li><span class="dt" data-en="1 July" data-yue="7 月 1 日">1 July</span><span><a href="https://www.lyrophia.com/family-support" data-en="Family Support rates rise" data-yue="家庭支援金額上調">Family Support rates rise</a></span></li>
+        <li><span class="dt" data-en="8 July" data-yue="7 月 8 日">8 July</span><span><a href="https://www.lyrophia.com/mandatorium-returns-from-recess" data-en="Mandatorium returns from recess" data-yue="民詔院結束休會復會">Mandatorium returns from recess</a></span></li>
+        <li><span class="dt" data-en="31 July" data-yue="7 月 31 日">31 July</span><span><a href="https://www.lyrophia.com/second-payment-on-account-due" data-en="Second payment on account due" data-yue="第二期預繳稅款到期">Second payment on account due</a></span></li>
+        <li><span class="dt" data-en="1 September" data-yue="9 月 1 日">1 September</span><span><a href="https://www.lyrophia.com/school-admissions-open" data-en="School admissions open" data-yue="學校入學申請開始">School admissions open</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="wrap">
+      <h2 class="sec" data-en="Lyrophia in numbers" data-yue="鑗國數據一覽">Lyrophia in numbers</h2>
+      <div class="grid">
+        <div class="stat"><div class="num">240m</div><div class="lbl" data-en="People in the Empire" data-yue="帝國人口">People in the Empire</div></div>
+        <div class="stat"><div class="num">800</div><div class="lbl" data-en="Mandators in the lower house" data-yue="民詔院議員">Mandators in the lower house</div></div>
+        <div class="stat"><div class="num">6</div><div class="lbl" data-en="Constituent Lands" data-yue="構成領地">Constituent Lands</div></div>
+        <div class="stat"><div class="num">141,500 km&sup2;</div><div class="lbl" data-en="Total area of the Empire" data-yue="帝國總面積">Total area of the Empire</div></div>
+      </div>
+      <p style="margin-top:14px;font-size:.96rem"><a href="https://stats.lyrophia.com" data-en="Browse official statistics and open data" data-yue="瀏覽官方統計及開放數據">Browse official statistics and open data</a></p>
+    </div>
+  </section>
+
+  <section class="govact">
+    <div class="wrap">
+      <h2 class="sec" data-en="Government activity" data-yue="政府活動">Government activity</h2>
+      <div class="grid">
+        <div class="topic"><h3><a href="https://www.lyrophia.com/ministries" data-en="Ministries" data-yue="各部門">Ministries</a></h3><p data-en="Ministries, agencies, and public bodies" data-yue="部門、機構及公共機關">Ministries, agencies, and public bodies</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/news" data-en="News" data-yue="新聞">News</a></h3><p data-en="Notices, speeches, and the Annals of the Empire" data-yue="公告、演說及帝國年鑑">Notices, speeches, and the Annals of the Empire</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/guidance-and-regulation" data-en="Guidance and regulation" data-yue="指引與規例">Guidance and regulation</a></h3><p data-en="Detailed guidance, regulations, and rules" data-yue="詳細指引、規例及規則">Detailed guidance, regulations, and rules</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/research-and-statistics" data-en="Research and statistics" data-yue="研究與統計">Research and statistics</a></h3><p data-en="Reports, analysis, and official statistics" data-yue="報告、分析及官方統計">Reports, analysis, and official statistics</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/policy-papers-and-consultations" data-en="Policy papers and consultations" data-yue="政策文件與諮詢">Policy papers and consultations</a></h3><p data-en="Consultations and strategy" data-yue="諮詢及策略文件">Consultations and strategy</p></div>
+        <div class="topic"><h3><a href="https://www.lyrophia.com/transparency" data-en="Transparency" data-yue="透明度">Transparency</a></h3><p data-en="Data and freedom of information releases" data-yue="數據及資訊自由披露">Data and freedom of information releases</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2 class="sec" data-en="Ministries and public bodies" data-yue="部門及公共機關">Ministries and public bodies</h2>
+      <ul>
+        <li class="gh" data-en="State Security &amp; Foreign Relations" data-yue="憲制韌性及對外關係">State Security &amp; Foreign Relations</li>
+        <li><a href="https://www.lyrophia.com/ministry-for-constitutional-resilience" data-en="Ministry for Constitutional Resilience" data-yue="憲制韌性部">Ministry for Constitutional Resilience</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-the-interior-and-civil-protection" data-en="Ministry for the Interior and Civil Protection" data-yue="內政及民事保護部">Ministry for the Interior and Civil Protection</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-defence-and-veterans-affairs" data-en="Ministry for Defence and Veterans Affairs" data-yue="國防及退伍軍人事務部">Ministry for Defence and Veterans Affairs</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-foreign-affairs-and-international-development" data-en="Ministry for Foreign Affairs and International Development" data-yue="外交及國際發展部">Ministry for Foreign Affairs and International Development</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-justice" data-en="Ministry for Justice" data-yue="司法部">Ministry for Justice</a></li>
+        <li class="gh" data-en="Lands &amp; Imperial Administration" data-yue="領地及帝國行政">Lands &amp; Imperial Administration</li>
+        <li><a href="https://www.lyrophia.com/ministry-for-the-civil-service-and-imperial-administration" data-en="Ministry for the Civil Service and Imperial Administration" data-yue="公務員及帝國行政部">Ministry for the Civil Service and Imperial Administration</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-the-hegemonic-state-of-lyrophia" data-en="Ministry for the Hegemonic State of Lyrophia" data-yue="贔纛領地部">Ministry for the Hegemonic State of Lyrophia</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-the-realm-of-phelpem" data-en="Ministry for the Realm of Phelpem" data-yue="菲嵐領地部">Ministry for the Realm of Phelpem</a></li>
+        <li class="gh" data-en="Economy &amp; Labour" data-yue="經濟及勞工">Economy &amp; Labour</li>
+        <li><a href="https://www.lyrophia.com/ministry-for-the-treasury-and-finance" data-en="Ministry for the Treasury and Finance" data-yue="財政及金融部">Ministry for the Treasury and Finance</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-economy-and-strategic-projects" data-en="Ministry for Economy and Strategic Projects" data-yue="經濟及戰略項目部">Ministry for Economy and Strategic Projects</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-industry-and-labour" data-en="Ministry for Industry and Labour" data-yue="工業及勞工部">Ministry for Industry and Labour</a></li>
+        <li class="gh" data-en="Infrastructure, Territory &amp; Environment" data-yue="基礎設施、領土及環境">Infrastructure, Territory &amp; Environment</li>
+        <li><a href="https://www.lyrophia.com/ministry-for-transportation-and-infrastructure" data-en="Ministry for Transportation and Infrastructure" data-yue="運輸及基礎設施部">Ministry for Transportation and Infrastructure</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-maritime-affairs" data-en="Ministry for Maritime Affairs" data-yue="海事部">Ministry for Maritime Affairs</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-housing-and-urban-development" data-en="Ministry for Housing and Urban Development" data-yue="房屋及城市發展部">Ministry for Housing and Urban Development</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-energy-and-natural-resources" data-en="Ministry for Energy and Natural Resources" data-yue="能源及天然資源部">Ministry for Energy and Natural Resources</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-agriculture-and-food" data-en="Ministry for Agriculture and Food" data-yue="農業及食品部">Ministry for Agriculture and Food</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-environment-and-climate-resilience" data-en="Ministry for Environment and Climate Resilience" data-yue="環境及氣候韌性部">Ministry for Environment and Climate Resilience</a></li>
+        <li class="gh" data-en="Technology &amp; Innovation" data-yue="科技及創新">Technology &amp; Innovation</li>
+        <li><a href="https://www.lyrophia.com/ministry-for-science-and-higher-education" data-en="Ministry for Science and Higher Education" data-yue="科學及高等教育部">Ministry for Science and Higher Education</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-digital-affairs-and-cyber-systems" data-en="Ministry for Digital Affairs and Cyber Systems" data-yue="數碼政策部">Ministry for Digital Affairs and Cyber Systems</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-space-exploration-and-aeronautics" data-en="Ministry for Space Exploration and Aeronautics" data-yue="太空探索及航空部">Ministry for Space Exploration and Aeronautics</a></li>
+        <li class="gh" data-en="Society &amp; Public Services" data-yue="社會及公共服務">Society &amp; Public Services</li>
+        <li><a href="https://www.lyrophia.com/ministry-for-education-and-skills" data-en="Ministry for Education and Skills" data-yue="教育及技能部">Ministry for Education and Skills</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-health-and-social-care" data-en="Ministry for Health and Social Care" data-yue="衞生及社會照護部">Ministry for Health and Social Care</a></li>
+        <li><a href="https://www.lyrophia.com/ministry-for-culture-and-civic-integration" data-en="Ministry for Culture and Civic Integration" data-yue="文化部">Ministry for Culture and Civic Integration</a></li>
+        <li class="gh" data-en="Independent bodies" data-yue="獨立機構">Independent bodies</li>
+        <li><a href="https://www.lyrophia.com/the-diarchic-chancery" data-en="The Diarchic Chancery" data-yue="雙帝府秘書處">The Diarchic Chancery</a></li>
+        <li><a href="https://www.lyrophia.com/imperial-commission-for-justice" data-en="Imperial Commission for Justice" data-yue="帝國司法署">Imperial Commission for Justice</a></li>
+        <li><a href="https://www.lyrophia.com/supranational-authority-for-fairness-and-ethics" data-en="Supranational Authority for Fairness and Ethics" data-yue="公理總署">Supranational Authority for Fairness and Ethics</a></li>
+      </ul>
+      <p style="margin-top:14px;font-size:.96rem"><a href="https://www.lyrophia.com/government/ministries" data-en="See all ministries, agencies, and public bodies" data-yue="查看所有部門、機構及公共機關">See all ministries, agencies, and public bodies</a></p>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2 class="sec" data-en="More on GOV.LO" data-yue="更多 GOV.LO 服務">More on GOV.LO</h2>
+      <ul>
+        <li><a href="https://tax.lyrophia.com" data-en="Tax account: sign in" data-yue="稅務帳戶：登入">Tax account: sign in</a></li>
+        <li><a href="https://tolls.lyrophia.com" data-en="Pay a road toll" data-yue="繳付道路通行費">Pay a road toll</a></li>
+        <li><a href="https://documents.lyrophia.com" data-en="Renew a travel document" data-yue="續期旅行證件">Renew a travel document</a></li>
+        <li><a href="https://www.lyrophia.com/family-support" data-en="Family Support" data-yue="家庭支援">Family Support</a></li>
+        <li><a href="https://www.lyrophia.com/travel-advice" data-en="Foreign travel advice" data-yue="海外旅遊建議">Foreign travel advice</a></li>
+        <li><a href="https://www.lyrophia.com/pensions" data-en="Check your state pension age" data-yue="查閱國家退休金年齡">Check your state pension age</a></li>
+        <li><a href="https://studentfinance.lyrophia.com" data-en="Student finance: sign in" data-yue="學生資助：登入">Student finance: sign in</a></li>
+        <li><a href="https://www.lyrophia.com/births" data-en="Register a birth" data-yue="登記出生">Register a birth</a></li>
+        <li><a href="https://annals.lyrophia.com/basic-law" data-en="The Basic Law 1976" data-yue="《1976 年基本法》">The Basic Law 1976</a></li>
+        <li><a href="https://www.lyrophia.com/vehicles" data-en="Roadworthiness check" data-yue="車輛適行性檢查">Roadworthiness check</a></li>
+        <li><a href="https://accelero.lyrophia.com" data-en="Manage your Accelero card" data-yue="管理您的馭程卡">Manage your Accelero card</a></li>
+        <li><a href="https://annals.lyrophia.com/orders-in-cabinet/2026-114" data-en="Order in Cabinet 2026/114" data-yue="2026 年第 114 號內閣令">Order in Cabinet 2026/114</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h2 data-en="Services and information" data-yue="服務與資訊">Services and information</h2>
+        <ul>
+          <li><a href="https://www.lyrophia.com/benefits" data-en="Benefits" data-yue="福利">Benefits</a></li>
+          <li><a href="https://www.lyrophia.com/births-deaths-marriages-and-care" data-en="Births, deaths, marriages, and care" data-yue="生死、婚姻與照護">Births, deaths, marriages, and care</a></li>
+          <li><a href="https://www.lyrophia.com/business-and-self-employed" data-en="Business and self-employed" data-yue="商業與自僱人士">Business and self-employed</a></li>
+          <li><a href="https://www.lyrophia.com/childcare-and-parenting" data-en="Childcare and parenting" data-yue="托兒與育兒">Childcare and parenting</a></li>
+          <li><a href="https://www.lyrophia.com/citizenship-and-living-in-lyrophia" data-en="Citizenship and living in Lyrophia" data-yue="公民身份與在利羅菲亞生活">Citizenship and living in Lyrophia</a></li>
+          <li><a href="https://www.lyrophia.com/crime-justice-and-the-law" data-en="Crime, justice, and the law" data-yue="罪案、司法與法律">Crime, justice, and the law</a></li>
+          <li><a href="https://www.lyrophia.com/driving-and-transport" data-en="Driving and transport" data-yue="駕駛與交通">Driving and transport</a></li>
+          <li><a href="https://www.lyrophia.com/education-and-learning" data-en="Education and learning" data-yue="教育與學習">Education and learning</a></li>
+          <li><a href="https://www.lyrophia.com/housing-and-local-services" data-en="Housing and local services" data-yue="房屋與地方服務">Housing and local services</a></li>
+          <li><a href="https://www.lyrophia.com/money-and-tax" data-en="Money and tax" data-yue="理財與稅務">Money and tax</a></li>
+          <li><a href="https://www.lyrophia.com/visas-and-immigration" data-en="Visas and immigration" data-yue="簽證與移民">Visas and immigration</a></li>
+          <li><a href="https://www.lyrophia.com/working-jobs-and-pensions" data-en="Working, jobs, and pensions" data-yue="工作、就業與退休金">Working, jobs, and pensions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 data-en="Government activity" data-yue="政府活動">Government activity</h2>
+        <ul>
+          <li><a href="https://www.lyrophia.com/ministries" data-en="Ministries" data-yue="各部門">Ministries</a></li>
+          <li><a href="https://www.lyrophia.com/news" data-en="News" data-yue="新聞">News</a></li>
+          <li><a href="https://www.lyrophia.com/guidance-and-regulation" data-en="Guidance and regulation" data-yue="指引與規例">Guidance and regulation</a></li>
+          <li><a href="https://www.lyrophia.com/research-and-statistics" data-en="Research and statistics" data-yue="研究與統計">Research and statistics</a></li>
+          <li><a href="https://www.lyrophia.com/policy-papers-and-consultations" data-en="Policy papers and consultations" data-yue="政策文件與諮詢">Policy papers and consultations</a></li>
+          <li><a href="https://www.lyrophia.com/transparency" data-en="Transparency" data-yue="透明度">Transparency</a></li>
+          <li><a href="https://annals.lyrophia.com/basic-law" data-en="The Basic Law 1976" data-yue="《1976年基本法法令》">The Basic Law 1976</a></li>
+          <li><a href="https://www.lyrophia.com/parliament-and-the-cabinet" data-en="Parliament and the Cabinet" data-yue="國會與內閣">Parliament and the Cabinet</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="support">
+      <ul>
+        <li><a href="https://www.lyrophia.com/help" data-en="Help" data-yue="幫助">Help</a></li>
+        <li><a href="https://www.lyrophia.com/privacy" data-en="Privacy" data-yue="隱私">Privacy</a></li>
+        <li><a href="https://www.lyrophia.com/cookies" data-en="Cookies" data-yue="Cookies">Cookies</a></li>
+        <li><a href="https://www.lyrophia.com/accessibility-statement" data-en="Accessibility statement" data-yue="無障礙聲明">Accessibility statement</a></li>
+        <li><a href="https://www.lyrophia.com/contact" data-en="Contact" data-yue="聯絡我們">Contact</a></li>
+        <li><a href="https://www.lyrophia.com/terms-and-conditions" data-en="Terms and conditions" data-yue="條款及細則">Terms and conditions</a></li>
+        <li><a href="https://www.lyrophia.com/" data-en="中文服務" data-yue="English services">粵語服務</a></li>
+      </ul>
+    </div>
+    <div class="licence">
+      <svg class="crest" viewBox="0 0 100 100"><use href="#crest"/></svg>
+      <span data-en="All content is available under the Open Government Licence, except where otherwise stated. &copy; Imperial copyright." data-yue="所有內容均依據《開放政府授權》提供，除非另有說明。 © 帝國版權">All content is available under the Open Government Licence, except where otherwise stated. &copy; Imperial copyright.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setLang(code) {
+  var lang = code === 'yue' ? 'yue' : 'en';
+  document.querySelectorAll('[data-en][data-yue]').forEach(function(el) {
+    var val = el.dataset[lang];
+    if (!val) return;
+    el.innerHTML = val;
+  });
+  document.documentElement.lang = lang === 'yue' ? 'zh-Hant-HK' : 'en';
+  document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+  document.getElementById('lang-yue').classList.toggle('active', lang === 'yue');
+  document.title = lang === 'yue' ? '鑗國政府一站通 | GOV.LO' : 'Welcome to GOV.LO';
+}
+</script>
+</body>
+</html>
